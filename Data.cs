@@ -1,7 +1,4 @@
 ﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using Newtonsoft.Json.Schema;
-using Newtonsoft.Json.Schema.Generation;
 
 namespace Library_OOP
 {
@@ -40,21 +37,19 @@ namespace Library_OOP
         }
 
 
-        public static DataContainer? Load()
+        public static DataContainer Load()
         {
-            var data = new DataContainer();
-            if (!File.Exists(Path)) //if the file doesn't exist new save data is created
+            try
+            {
+                DataContainer? data = new DataContainer();
+                string json = File.ReadAllText(Path);
+                data = JsonConvert.DeserializeObject<DataContainer>(json);
+                return data;
+            }
+            catch
             {
                 return CreateSaveData();
             }
-
-            string json = File.ReadAllText(Path);
-            if (!IsJsonValid(json)) //if the file can't be parsed new save data is created
-            {
-                return CreateSaveData();
-            }
-            data = JsonConvert.DeserializeObject<DataContainer>(json);
-            return data;
         }
 
 
@@ -74,16 +69,6 @@ namespace Library_OOP
             string output = JsonConvert.SerializeObject(data, Formatting.Indented);
             File.WriteAllText(Path, output);
             return data;
-        }
-
-
-        static bool IsJsonValid(string json)
-        {
-            JSchemaGenerator generator = new JSchemaGenerator();
-            JSchema schema = generator.Generate(typeof(DataContainer));
-            JObject jObject = JObject.Parse(json);
-
-            return jObject.IsValid(schema);
         }
     }
 
