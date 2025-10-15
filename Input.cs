@@ -13,6 +13,7 @@ namespace Library_OOP
             string? input = Console.ReadLine();
             while (string.IsNullOrEmpty(input))
             {
+                Console.WriteLine("Felaktig inmatning, försök igen.");
                 input = Console.ReadLine();
             }
             return input;
@@ -25,6 +26,18 @@ namespace Library_OOP
             while (!int.TryParse(Console.ReadLine(), out input))
             {
                 Console.WriteLine("Felaktig inmatning, försök igen.");
+            }
+            return input;
+        }
+
+
+        public static int GetIndex(int max)
+        {
+            int input = GetInt();
+            while (input < 0 || input > max)
+            {
+                Console.WriteLine("Inkorrekt index, försök igen.");
+                input = GetInt();
             }
             return input;
         }

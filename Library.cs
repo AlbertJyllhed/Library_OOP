@@ -27,33 +27,24 @@ namespace Library_OOP
         }
 
 
-        //returns a book to the user using its index providing it exists
-        public Book? GetBook(int index)
-        {
-            if (Books.Count < index)
-            {
-                return null;
-            }
-
-            Book? book = Books[index];
-            if (book != null && !LoanedBooks.Contains(book))
-            {
-                LoanedBooks.Add(book);
-                book.SetReturnDate(DateTime.Now.AddDays(7));
-            }
-            return book;
-        }
-
-
         //gets a list of all the available books in the library
         public List<Book> GetAvailableBooks()
         {
+            if (LoanedBooks.Count == 0)
+            {
+                return Books;
+            }
+
             List<Book> availableBooks = [];
             foreach (Book book in Books)
             {
-                if (!LoanedBooks.Contains(book))
+                availableBooks.Add(book);
+                foreach (Book loan in LoanedBooks)
                 {
-                    availableBooks.Add(book);
+                    if (book.Title == loan.Title)
+                    {
+                        availableBooks.Remove(book);
+                    }
                 }
             }
             return availableBooks;
@@ -62,9 +53,10 @@ namespace Library_OOP
 
         public void ShowBooks()
         {
-            for (int i = 0; i < GetAvailableBooks().Count; i++)
+            List<Book> availableBooks = GetAvailableBooks();
+            for (int i = 0; i < availableBooks.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {Books[i].Title}");
+                Console.WriteLine($"{i + 1}. {availableBooks[i].Title}");
             }
         }
 
@@ -74,12 +66,13 @@ namespace Library_OOP
             Console.WriteLine("Skriv en boktitel för att söka efter den.");
             string input = Input.GetString();
             Book? book = null;
-            for (int i = 0; i < GetAvailableBooks().Count; i++)
+            List<Book> availableBooks = GetAvailableBooks();
+            for (int i = 0; i < availableBooks.Count; i++)
             {
-                if (Books[i].Title == input)
+                if (availableBooks[i].Title == input)
                 {
-                    book = Books[i];
-                    Console.WriteLine($"{i + 1}: {Books[i].Title}");
+                    book = availableBooks[i];
+                    Console.WriteLine($"{i + 1}: {availableBooks[i].Title}");
                 }
             }
 
@@ -93,23 +86,25 @@ namespace Library_OOP
         public void BorrowBook(User user)
         {
             Console.WriteLine("Vilken bok vill du låna?");
-            List<Book> books = GetAvailableBooks();
-            for (int i = 0; i < books.Count; i++)
+            List<Book> availableBooks = GetAvailableBooks();
+            for (int i = 0; i < availableBooks.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {books[i].Title}");
+                Console.WriteLine($"{i + 1}. {availableBooks[i].Title}");
             }
-            int input = Input.GetInt() - 1;
-            Book? book = GetBook(input);
-            if (book != null)
+            int input = Input.GetIndex(availableBooks.Count) - 1;
+            if (availableBooks.Count > 0)
             {
-                user.Loans.Add(book);
+                LoanedBooks.Add(availableBooks[input]);
+                user.Loans.Add(availableBooks[input]);
+                availableBooks[input].SetReturnDate(DateTime.Now.AddDays(7));
+
                 Console.WriteLine($"{user.Name} " +
-                    $"lånar {book.Title}, " +
-                    $"åter {book.ReturnDate}");
+                    $"lånar {availableBooks[input].Title}, " +
+                    $"åter {availableBooks[input].ReturnDate}");
             }
             else
             {
-                Console.WriteLine($"Det finns inga fler kopior av {books[input]} att låna.");
+                Console.WriteLine($"Det finns inga böcker att låna.");
             }
         }
 
@@ -127,7 +122,7 @@ namespace Library_OOP
             {
                 Console.WriteLine($"{i + 1}. {user.Loans[i].Title}, åter {user.Loans[i].ReturnDate}");
             }
-            int input = Input.GetInt() - 1;
+            int input = Input.GetIndex(user.Loans.Count) - 1;
             if (user.Loans[input] != null)
             {
                 if (LoanedBooks.Contains(user.Loans[input]))

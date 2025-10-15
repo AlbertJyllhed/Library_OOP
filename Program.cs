@@ -12,14 +12,16 @@ namespace Library_OOP
 
         static void Main(string[] args)
         {
-            SetData(Data.Load());
+            Setup(Data.Load());
             LogIn();
 
             while (userIndex > -1)
             {
                 Console.Clear();
                 DisplayMenu();
-                ChooseOptions();
+                int input = Input.GetInt();
+                Console.Clear();
+                ChooseOption(input);
 
                 Console.WriteLine("Tryck enter för att återgå till menyn.");
                 Console.ReadKey();
@@ -53,9 +55,9 @@ namespace Library_OOP
         }
 
 
-        static void ChooseOptions()
+        static void ChooseOption(int input)
         {
-            switch (Input.GetInt())
+            switch (input)
             {
                 case 1:
                     Library.ShowBooks();
@@ -179,7 +181,7 @@ namespace Library_OOP
         }
 
 
-        static void SetData(DataContainer data)
+        static void Setup(DataContainer data)
         {
             foreach (User user in data.Users)
             {

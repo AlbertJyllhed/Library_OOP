@@ -4,7 +4,12 @@
       "Name": "Anna",
       "Pin": 1234,
       "Admin": true,
-      "Loans": []
+      "Loans": [
+        {
+          "Title": "Moby-Dick",
+          "ReturnDate": "2025-10-22T15:15:45.5429958+02:00"
+        }
+      ]
     },
     {
       "Name": "Bob",
@@ -34,24 +39,29 @@
   "Books": [
     {
       "Title": "Pride and Prejudice",
-      "ReturnDate": "2025-10-15T13:33:30.3121771+02:00"
+      "ReturnDate": "2025-10-15T15:15:17.173089+02:00"
     },
     {
       "Title": "The Great Gatsby",
-      "ReturnDate": "2025-10-15T13:33:30.316815+02:00"
+      "ReturnDate": "2025-10-15T15:15:17.178322+02:00"
     },
     {
       "Title": "Moby-Dick",
-      "ReturnDate": "2025-10-15T13:33:30.3168186+02:00"
+      "ReturnDate": "2025-10-22T15:15:45.5429958+02:00"
     },
     {
       "Title": "Les Miserables",
-      "ReturnDate": "2025-10-15T13:33:30.316819+02:00"
+      "ReturnDate": "2025-10-15T15:15:17.1783263+02:00"
     },
     {
       "Title": "Frankenstein",
-      "ReturnDate": "2025-10-15T13:33:30.3168201+02:00"
+      "ReturnDate": "2025-10-15T15:15:17.1783277+02:00"
     }
   ],
-  "LoanedBooks": []
+  "LoanedBooks": [
+    {
+      "Title": "Moby-Dick",
+      "ReturnDate": "2025-10-22T15:15:45.5429958+02:00"
+    }
+  ]
 }
