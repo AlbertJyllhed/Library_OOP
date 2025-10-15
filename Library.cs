@@ -142,19 +142,5 @@ namespace Library_OOP
                 Console.WriteLine($"Hittar ingen bok på plats {input + 1} i lånelistan.");
             }
         }
-
-
-        public void SetLibraryData(DataContainer data)
-        {
-            foreach (Book book in data.Books)
-            {
-                Books.Add(book);
-            }
-
-            foreach (Book book in data.LoanedBooks)
-            {
-                LoanedBooks.Add(book);
-            }
-        }
     }
 }

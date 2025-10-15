@@ -34,23 +34,23 @@
   "Books": [
     {
       "Title": "Pride and Prejudice",
-      "ReturnDate": "2025-10-15T12:43:24.7099154+02:00"
+      "ReturnDate": "2025-10-15T13:33:30.3121771+02:00"
     },
     {
       "Title": "The Great Gatsby",
-      "ReturnDate": "2025-10-15T12:43:24.7131692+02:00"
+      "ReturnDate": "2025-10-15T13:33:30.316815+02:00"
     },
     {
       "Title": "Moby-Dick",
-      "ReturnDate": "2025-10-15T12:43:24.7131708+02:00"
+      "ReturnDate": "2025-10-15T13:33:30.3168186+02:00"
     },
     {
       "Title": "Les Miserables",
-      "ReturnDate": "2025-10-15T12:43:24.7131711+02:00"
+      "ReturnDate": "2025-10-15T13:33:30.316819+02:00"
     },
     {
       "Title": "Frankenstein",
-      "ReturnDate": "2025-10-15T12:43:24.7131716+02:00"
+      "ReturnDate": "2025-10-15T13:33:30.3168201+02:00"
     }
   ],
   "LoanedBooks": []

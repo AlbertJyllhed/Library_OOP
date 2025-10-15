@@ -1,10 +1,11 @@
-﻿namespace Library_OOP
+﻿using static System.Reflection.Metadata.BlobBuilder;
+
+namespace Library_OOP
 {
     internal class Program
     {
         static List<User> Users = [];
         static int userIndex = -1;
-        static User ActiveUser = Users[userIndex];
 
         static Library Library = new Library();
 
@@ -63,13 +64,13 @@
                     Library.SearchForBook();
                     break;
                 case 3:
-                    Library.BorrowBook(ActiveUser);
+                    Library.BorrowBook(Users[userIndex]);
                     break;
                 case 4:
-                    Library.ReturnBook(ActiveUser);
+                    Library.ReturnBook(Users[userIndex]);
                     break;
                 case 5:
-                    ActiveUser.CheckBorrowedBooks();
+                    Users[userIndex].CheckBorrowedBooks();
                     break;
                 case 6:
                     AddBook();
@@ -110,20 +111,18 @@
                     if (Users[i].Name == username && Users[i].Pin == pin)
                     {
                         userIndex = i;
-                        ActiveUser = Users[userIndex];
                         return;
                     }
                 }
                 tries++;
             }
             userIndex = -1;
-            ActiveUser = Users[userIndex];
         }
 
 
         static void AddBook()
         {
-            if (!ActiveUser.Admin)
+            if (!Users[userIndex].Admin)
             {
                 Console.WriteLine("Du har inte tillgång till den här funktionen");
                 return;
@@ -135,7 +134,7 @@
 
         static void AddUser()
         {
-            if (!ActiveUser.Admin)
+            if (!Users[userIndex].Admin)
             {
                 Console.WriteLine("Du har inte tillgång till den här funktionen");
                 return;
@@ -157,7 +156,7 @@
 
         static void RemoveUser()
         {
-            if (!ActiveUser.Admin)
+            if (!Users[userIndex].Admin)
             {
                 Console.WriteLine("Du har inte tillgång till den här funktionen");
                 return;
@@ -186,7 +185,16 @@
             {
                 Users.Add(user);
             }
-            Library.SetLibraryData(data);
+
+            foreach (Book book in data.Books)
+            {
+                Library.Books.Add(book);
+            }
+
+            foreach (Book book in data.LoanedBooks)
+            {
+                Library.LoanedBooks.Add(book);
+            }
         }
     }
 }
