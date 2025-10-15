@@ -1,25 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Library_OOP
+﻿namespace Library_OOP
 {
     public class Book
     {
         public string Title { get; set; } = "Untitled";
-        public DateTime ReturnDate { get; set; } = DateTime.Now;
+        public int Copies { get; set; } = 0;
 
-        public Book(string title)
+        public Book(string title, int copies)
         {
             Title = title;
+            Copies = copies;
         }
+    }
 
 
-        public void SetReturnDate(DateTime returnDate)
+    public class LoanBook : Book
+    {
+        public int LoanedCopies { get; set; } = 0;
+
+        public LoanBook(string title, int copies) : base(title, copies)
         {
-            ReturnDate = returnDate;
+
         }
     }
 }

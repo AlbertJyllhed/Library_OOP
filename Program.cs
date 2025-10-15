@@ -1,11 +1,9 @@
-﻿using static System.Reflection.Metadata.BlobBuilder;
-
-namespace Library_OOP
+﻿namespace Library_OOP
 {
     internal class Program
     {
         static List<User> Users = [];
-        static int userIndex = -1;
+        static int userIndex;
 
         static Library Library = new Library();
 
@@ -66,13 +64,13 @@ namespace Library_OOP
                     Library.SearchForBook();
                     break;
                 case 3:
-                    Library.BorrowBook(Users[userIndex]);
+                    Library.LendBook(Users[userIndex]);
                     break;
                 case 4:
                     Library.ReturnBook(Users[userIndex]);
                     break;
                 case 5:
-                    Users[userIndex].CheckBorrowedBooks();
+                    Users[userIndex].DisplayLoans();
                     break;
                 case 6:
                     AddBook();
@@ -98,6 +96,7 @@ namespace Library_OOP
 
         static void LogIn()
         {
+            userIndex = -1;
             int tries = 0;
             while (tries < 3)
             {
@@ -113,14 +112,11 @@ namespace Library_OOP
                     if (Users[i].Name == username && Users[i].Pin == pin)
                     {
                         userIndex = i;
-                    }
-                    else
-                    {
-                        tries++;
+                        return;
                     }
                 }
+                tries++;
             }
-            userIndex = -1;
         }
 
 
@@ -193,14 +189,9 @@ namespace Library_OOP
                 Users.Add(user);
             }
 
-            foreach (Book book in data.Books)
+            foreach (LoanBook book in data.Books)
             {
                 Library.Books.Add(book);
-            }
-
-            foreach (Book book in data.LoanedBooks)
-            {
-                Library.LoanedBooks.Add(book);
             }
         }
     }

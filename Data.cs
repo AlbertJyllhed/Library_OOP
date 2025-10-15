@@ -22,11 +22,6 @@ namespace Library_OOP
                     data.Books.Add(library.Books[i]);
                 }
 
-                for (int i = 0; i < library.LoanedBooks.Count; i++)
-                {
-                    data.LoanedBooks.Add(library.LoanedBooks[i]);
-                }
-
                 string output = JsonConvert.SerializeObject(data, Formatting.Indented);
                 File.WriteAllText(Path, output);
             }
@@ -59,12 +54,13 @@ namespace Library_OOP
             int[] pins = [1234, 2345, 3456, 4567, 5678];
             bool[] admin = [true, false, true, false, false];
             string[] titles = ["Pride and Prejudice", "The Great Gatsby", "Moby-Dick", "Les Miserables", "Frankenstein"];
+            int[] amounts = [6, 8, 5, 10, 13];
 
             var data = new DataContainer();
             for (int i = 0; i < usernames.Length; i++)
             {
                 data.Users.Add(new User(usernames[i], pins[i], admin[i]));
-                data.Books.Add(new Book(titles[i]));
+                data.Books.Add(new LoanBook(titles[i], amounts[i]));
             }
             string output = JsonConvert.SerializeObject(data, Formatting.Indented);
             File.WriteAllText(Path, output);
@@ -76,7 +72,6 @@ namespace Library_OOP
     public class DataContainer
     {
         public List<User> Users { get; set; } = [];
-        public List<Book> Books { get; set; } = [];
-        public List<Book> LoanedBooks { get; set; } = [];
+        public List<LoanBook> Books { get; set; } = [];
     }
 }

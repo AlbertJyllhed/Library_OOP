@@ -6,8 +6,20 @@
       "Admin": true,
       "Loans": [
         {
-          "Title": "Moby-Dick",
-          "ReturnDate": "2025-10-22T15:15:45.5429958+02:00"
+          "Title": "Dune",
+          "Copies": 1
+        },
+        {
+          "Title": "The Great Gatsby",
+          "Copies": 2
+        },
+        {
+          "Title": "Les Miserables",
+          "Copies": 1
+        },
+        {
+          "Title": "Frankenstein",
+          "Copies": 1
         }
       ]
     },
@@ -24,44 +36,61 @@
       "Loans": []
     },
     {
-      "Name": "David",
-      "Pin": 4567,
-      "Admin": false,
-      "Loans": []
-    },
-    {
       "Name": "Eva",
       "Pin": 5678,
       "Admin": false,
       "Loans": []
+    },
+    {
+      "Name": "Sune",
+      "Pin": 6969,
+      "Admin": false,
+      "Loans": [
+        {
+          "Title": "Moby-Dick",
+          "Copies": 4
+        },
+        {
+          "Title": "The Great Gatsby",
+          "Copies": 1
+        },
+        {
+          "Title": "Les Miserables",
+          "Copies": 1
+        }
+      ]
     }
   ],
   "Books": [
     {
+      "LoanedCopies": 0,
       "Title": "Pride and Prejudice",
-      "ReturnDate": "2025-10-15T15:15:17.173089+02:00"
+      "Copies": 6
     },
     {
+      "LoanedCopies": 3,
       "Title": "The Great Gatsby",
-      "ReturnDate": "2025-10-15T15:15:17.178322+02:00"
+      "Copies": 8
     },
     {
+      "LoanedCopies": 4,
       "Title": "Moby-Dick",
-      "ReturnDate": "2025-10-22T15:15:45.5429958+02:00"
+      "Copies": 5
     },
     {
+      "LoanedCopies": 2,
       "Title": "Les Miserables",
-      "ReturnDate": "2025-10-15T15:15:17.1783263+02:00"
+      "Copies": 10
     },
     {
+      "LoanedCopies": 1,
       "Title": "Frankenstein",
-      "ReturnDate": "2025-10-15T15:15:17.1783277+02:00"
-    }
-  ],
-  "LoanedBooks": [
+      "Copies": 13
+    },
     {
-      "Title": "Moby-Dick",
-      "ReturnDate": "2025-10-22T15:15:45.5429958+02:00"
+      "LoanedCopies": 1,
+      "Title": "Dune",
+      "Copies": 23
     }
   ]
 }

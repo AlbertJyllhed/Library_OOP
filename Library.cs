@@ -1,9 +1,10 @@
-﻿namespace Library_OOP
+﻿using System.Xml.Linq;
+
+namespace Library_OOP
 {
     public class Library
     {
-        public List<Book> Books { get; set; } = [];
-        public List<Book> LoanedBooks { get; set; } = [];
+        public List<LoanBook> Books { get; set; } = [];
 
 
         //adds a new book into the library
@@ -12,7 +13,10 @@
             Console.WriteLine("Skriv en boktitel du vill lägga till i biblioteket.");
             string input = Input.GetString();
 
-            Book book = new Book(input);
+            Console.WriteLine($"Hur många kopior av {input} vill du lägga till?");
+            int copies = Input.GetInt();
+
+            LoanBook book = new LoanBook(input, copies);
             Books.Add(book);
 
             Console.WriteLine($"{book.Title} lades till i biblioteket.");
@@ -20,23 +24,14 @@
 
 
         //gets a list of all the available books in the library
-        public List<Book> GetAvailableBooks()
+        public List<LoanBook> GetAvailableBooks()
         {
-            if (LoanedBooks.Count == 0)
+            List<LoanBook> availableBooks = [];
+            for (int i = 0; i < Books.Count; i++)
             {
-                return Books;
-            }
-
-            List<Book> availableBooks = [];
-            foreach (Book book in Books)
-            {
-                availableBooks.Add(book);
-                foreach (Book loan in LoanedBooks)
+                if (Books[i].Copies > Books[i].LoanedCopies)
                 {
-                    if (book.Title == loan.Title)
-                    {
-                        availableBooks.Remove(book);
-                    }
+                    availableBooks.Add(Books[i]);
                 }
             }
             return availableBooks;
@@ -45,10 +40,12 @@
 
         public void ShowBooks()
         {
-            List<Book> availableBooks = GetAvailableBooks();
+            var availableBooks = GetAvailableBooks();
             for (int i = 0; i < availableBooks.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {availableBooks[i].Title}");
+                int remaining = availableBooks[i].Copies - availableBooks[i].LoanedCopies;
+                Console.WriteLine($"{i + 1}. {availableBooks[i].Title}, " +
+                    $"tillgängliga exemplar: {remaining}");
             }
         }
 
@@ -57,14 +54,17 @@
         {
             Console.WriteLine("Skriv en boktitel för att söka efter den.");
             string input = Input.GetString();
-            Book? book = null;
-            List<Book> availableBooks = GetAvailableBooks();
+
+            LoanBook? book = null;
+            var availableBooks = GetAvailableBooks();
             for (int i = 0; i < availableBooks.Count; i++)
             {
                 if (availableBooks[i].Title == input)
                 {
                     book = availableBooks[i];
-                    Console.WriteLine($"{i + 1}: {availableBooks[i].Title}");
+                    int remaining = book.Copies - book.LoanedCopies;
+                    Console.WriteLine($"{i + 1}: {availableBooks[i].Title}, " +
+                        $"tillgängliga exemplar: {remaining}");
                 }
             }
 
@@ -75,24 +75,25 @@
         }
 
 
-        public void BorrowBook(User user)
+        public void LendBook(User user)
         {
             Console.WriteLine("Vilken bok vill du låna?");
-            List<Book> availableBooks = GetAvailableBooks();
+
+            var availableBooks = GetAvailableBooks();
             for (int i = 0; i < availableBooks.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {availableBooks[i].Title}");
+                int remaining = availableBooks[i].Copies - availableBooks[i].LoanedCopies;
+                Console.WriteLine($"{i + 1}. {availableBooks[i].Title}, " +
+                    $"tillgängliga exemplar: {remaining}");
             }
+
             int input = Input.GetIndex(availableBooks.Count) - 1;
             if (availableBooks.Count > 0)
             {
-                LoanedBooks.Add(availableBooks[input]);
-                user.Loans.Add(availableBooks[input]);
-                availableBooks[input].SetReturnDate(DateTime.Now.AddDays(7));
+                user.BorrowBook(availableBooks[input].Title);
+                availableBooks[input].LoanedCopies++;
 
-                Console.WriteLine($"{user.Name} " +
-                    $"lånar {availableBooks[input].Title}, " +
-                    $"åter {availableBooks[input].ReturnDate}");
+                Console.WriteLine($"{user.Name} lånar {availableBooks[input].Title}");
             }
             else
             {
@@ -103,34 +104,21 @@
 
         public void ReturnBook(User user)
         {
-            if (user.Loans.Count != 0)
+            if (user.DisplayLoans())
             {
                 Console.WriteLine("Vilken bok vill du lämna tillbaka?");
-                for (int i = 0; i < user.Loans.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {user.Loans[i].Title}, " +
-                        $"åter {user.Loans[i].ReturnDate}");
-                }
                 int input = Input.GetIndex(user.Loans.Count) - 1;
-                if (user.Loans[input] != null)
+                var title = user.RemoveBookAt(input);
+                if (!string.IsNullOrEmpty(title))
                 {
-                    if (LoanedBooks.Contains(user.Loans[input]))
+                    foreach (LoanBook book in Books)
                     {
-                        LoanedBooks.Remove(user.Loans[input]);
+                        if (book.Title == title)
+                        {
+                            book.LoanedCopies--;
+                        }
                     }
-                    Console.WriteLine($"{user.Name} " +
-                        $"lämnar tillbaka en kopia av {user.Loans[input].Title}");
-
-                    user.Loans.RemoveAt(input);
                 }
-                else
-                {
-                    Console.WriteLine($"Hittar ingen bok på plats {input + 1} i lånelistan.");
-                }
-            }
-            else
-            {
-                Console.WriteLine("Du har inga lånade böcker.");
             }
         }
     }
