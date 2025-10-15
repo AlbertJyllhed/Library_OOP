@@ -1,0 +1,57 @@
+{
+  "Users": [
+    {
+      "Name": "Anna",
+      "Pin": 1234,
+      "Admin": true,
+      "Loans": []
+    },
+    {
+      "Name": "Bob",
+      "Pin": 2345,
+      "Admin": false,
+      "Loans": []
+    },
+    {
+      "Name": "Cecilia",
+      "Pin": 3456,
+      "Admin": true,
+      "Loans": []
+    },
+    {
+      "Name": "David",
+      "Pin": 4567,
+      "Admin": false,
+      "Loans": []
+    },
+    {
+      "Name": "Eva",
+      "Pin": 5678,
+      "Admin": false,
+      "Loans": []
+    }
+  ],
+  "Books": [
+    {
+      "Title": "Pride and Prejudice",
+      "ReturnDate": "2025-10-15T12:43:24.7099154+02:00"
+    },
+    {
+      "Title": "The Great Gatsby",
+      "ReturnDate": "2025-10-15T12:43:24.7131692+02:00"
+    },
+    {
+      "Title": "Moby-Dick",
+      "ReturnDate": "2025-10-15T12:43:24.7131708+02:00"
+    },
+    {
+      "Title": "Les Miserables",
+      "ReturnDate": "2025-10-15T12:43:24.7131711+02:00"
+    },
+    {
+      "Title": "Frankenstein",
+      "ReturnDate": "2025-10-15T12:43:24.7131716+02:00"
+    }
+  ],
+  "LoanedBooks": []
+}

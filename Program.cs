@@ -1,0 +1,192 @@
+﻿namespace Library_OOP
+{
+    internal class Program
+    {
+        static List<User> Users = [];
+        static int userIndex = -1;
+        static User ActiveUser = Users[userIndex];
+
+        static Library Library = new Library();
+
+
+        static void Main(string[] args)
+        {
+            SetData(Data.Load());
+            LogIn();
+
+            while (userIndex > -1)
+            {
+                Console.Clear();
+                DisplayMenu();
+                ChooseOptions();
+
+                Console.WriteLine("Tryck enter för att återgå till menyn.");
+                Console.ReadKey();
+                Data.Save(Users, Library);
+            }
+        }
+
+
+        static void DisplayMenu()
+        {
+            Console.WriteLine("1. Visa böcker");
+            Console.WriteLine("2. Sök efter bok");
+            Console.WriteLine("3. Låna bok");
+            Console.WriteLine("4. Lämna tillbaka bok");
+            Console.WriteLine("5. Mina lån");
+
+            if (Users[userIndex].Admin)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("----------------------------------------");
+                Console.WriteLine("6. Lägg till bok");
+                Console.WriteLine("7. Lägg till användare");
+                Console.WriteLine("8. Ta bort användare");
+            }
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine("9. Logga ut");
+            Console.WriteLine("0. Avsluta");
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+
+        static void ChooseOptions()
+        {
+            switch (Input.GetInt())
+            {
+                case 1:
+                    Library.ShowBooks();
+                    break;
+                case 2:
+                    Library.SearchForBook();
+                    break;
+                case 3:
+                    Library.BorrowBook(ActiveUser);
+                    break;
+                case 4:
+                    Library.ReturnBook(ActiveUser);
+                    break;
+                case 5:
+                    ActiveUser.CheckBorrowedBooks();
+                    break;
+                case 6:
+                    AddBook();
+                    break;
+                case 7:
+                    AddUser();
+                    break;
+                case 8:
+                    RemoveUser();
+                    break;
+                case 9:
+                    LogIn();
+                    break;
+                case 0:
+                    Environment.Exit(0);
+                    break;
+                default:
+                    Console.WriteLine("Felaktig inmatning.");
+                    break;
+            }
+        }
+
+
+        static void LogIn()
+        {
+            int tries = 0;
+            while (tries < 3)
+            {
+                Console.Clear();
+                Console.WriteLine("Välkommen till bibliotekets lånesystem!");
+                Console.WriteLine("Skriv in ditt användarnamn:");
+                string username = Input.GetString();
+                Console.WriteLine("Skriv in din PIN-kod:");
+                int pin = Input.GetInt();
+
+                for (int i = 0; Users.Count > i; i++)
+                {
+                    if (Users[i].Name == username && Users[i].Pin == pin)
+                    {
+                        userIndex = i;
+                        ActiveUser = Users[userIndex];
+                        return;
+                    }
+                }
+                tries++;
+            }
+            userIndex = -1;
+            ActiveUser = Users[userIndex];
+        }
+
+
+        static void AddBook()
+        {
+            if (!ActiveUser.Admin)
+            {
+                Console.WriteLine("Du har inte tillgång till den här funktionen");
+                return;
+            }
+
+            Library.AddBook();
+        }
+
+
+        static void AddUser()
+        {
+            if (!ActiveUser.Admin)
+            {
+                Console.WriteLine("Du har inte tillgång till den här funktionen");
+                return;
+            }
+
+            Console.WriteLine("Skriv ett nytt användarnamn.");
+            string username = Input.GetString();
+            Console.WriteLine("Skriv en ny PIN kod.");
+            int pin = Input.GetInt();
+            Console.WriteLine("Ge användaren adminrättigheter? y/n");
+            bool admin = Input.GetBool("y");
+
+            var user = new User(username, pin, admin);
+            Users.Add(user);
+
+            Console.WriteLine($"Ny användare skapad.");
+        }
+
+
+        static void RemoveUser()
+        {
+            if (!ActiveUser.Admin)
+            {
+                Console.WriteLine("Du har inte tillgång till den här funktionen");
+                return;
+            }
+
+            Console.WriteLine("Vilken användare vill du ta bort?");
+            for (int i = 0; i < Users.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {Users[i].Name}");
+            }
+            int input = Input.GetInt() - 1;
+            Console.WriteLine($"Tar bort {Users[input].Name} från användarlistan.");
+
+            Users.RemoveAt(input);
+
+            if (input == userIndex)
+            {
+                LogIn();
+            }
+        }
+
+
+        static void SetData(DataContainer data)
+        {
+            foreach (User user in data.Users)
+            {
+                Users.Add(user);
+            }
+            Library.SetLibraryData(data);
+        }
+    }
+}

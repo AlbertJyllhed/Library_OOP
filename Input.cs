@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Library_OOP
+{
+    public static class Input
+    {
+        public static string GetString()
+        {
+            string? input = Console.ReadLine();
+            while (string.IsNullOrEmpty(input))
+            {
+                input = Console.ReadLine();
+            }
+            return input;
+        }
+
+
+        public static int GetInt()
+        {
+            int input;
+            while (!int.TryParse(Console.ReadLine(), out input))
+            {
+                Console.WriteLine("Felaktig inmatning, försök igen.");
+            }
+            return input;
+        }
+
+
+        public static bool GetBool(string answer)
+        {
+            string input = GetString();
+            if (input == answer)
+            {
+                return true;
+            }
+            return false;
+        }
+    }
+}
