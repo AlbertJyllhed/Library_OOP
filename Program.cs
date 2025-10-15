@@ -113,10 +113,12 @@ namespace Library_OOP
                     if (Users[i].Name == username && Users[i].Pin == pin)
                     {
                         userIndex = i;
-                        return;
+                    }
+                    else
+                    {
+                        tries++;
                     }
                 }
-                tries++;
             }
             userIndex = -1;
         }
@@ -124,59 +126,62 @@ namespace Library_OOP
 
         static void AddBook()
         {
-            if (!Users[userIndex].Admin)
+            if (Users[userIndex].Admin)
+            {
+                Library.AddBook();
+            }
+            else
             {
                 Console.WriteLine("Du har inte tillgång till den här funktionen");
-                return;
             }
-
-            Library.AddBook();
         }
 
 
         static void AddUser()
         {
-            if (!Users[userIndex].Admin)
+            if (Users[userIndex].Admin)
+            {
+                Console.WriteLine("Skriv ett nytt användarnamn.");
+                string username = Input.GetString();
+                Console.WriteLine("Skriv en ny PIN kod.");
+                int pin = Input.GetInt();
+                Console.WriteLine("Ge användaren adminrättigheter? y/n");
+                bool admin = Input.GetBool("y");
+
+                var user = new User(username, pin, admin);
+                Users.Add(user);
+
+                Console.WriteLine($"Ny användare skapad.");
+            }
+            else
             {
                 Console.WriteLine("Du har inte tillgång till den här funktionen");
-                return;
             }
-
-            Console.WriteLine("Skriv ett nytt användarnamn.");
-            string username = Input.GetString();
-            Console.WriteLine("Skriv en ny PIN kod.");
-            int pin = Input.GetInt();
-            Console.WriteLine("Ge användaren adminrättigheter? y/n");
-            bool admin = Input.GetBool("y");
-
-            var user = new User(username, pin, admin);
-            Users.Add(user);
-
-            Console.WriteLine($"Ny användare skapad.");
         }
 
 
         static void RemoveUser()
         {
-            if (!Users[userIndex].Admin)
+            if (Users[userIndex].Admin)
+            {
+                Console.WriteLine("Vilken användare vill du ta bort?");
+                for (int i = 0; i < Users.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {Users[i].Name}");
+                }
+                int input = Input.GetInt() - 1;
+                Console.WriteLine($"Tar bort {Users[input].Name} från användarlistan.");
+
+                Users.RemoveAt(input);
+
+                if (input == userIndex)
+                {
+                    LogIn();
+                }
+            }
+            else
             {
                 Console.WriteLine("Du har inte tillgång till den här funktionen");
-                return;
-            }
-
-            Console.WriteLine("Vilken användare vill du ta bort?");
-            for (int i = 0; i < Users.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {Users[i].Name}");
-            }
-            int input = Input.GetInt() - 1;
-            Console.WriteLine($"Tar bort {Users[input].Name} från användarlistan.");
-
-            Users.RemoveAt(input);
-
-            if (input == userIndex)
-            {
-                LogIn();
             }
         }
 

@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
-using static System.Reflection.Metadata.BlobBuilder;
-
-namespace Library_OOP
+﻿namespace Library_OOP
 {
     public class Library
     {
@@ -111,30 +103,34 @@ namespace Library_OOP
 
         public void ReturnBook(User user)
         {
-            if (user.Loans.Count == 0)
+            if (user.Loans.Count != 0)
             {
-                Console.WriteLine("Du har inga lånade böcker.");
-                return;
-            }
-
-            Console.WriteLine("Vilken bok vill du lämna tillbaka?");
-            for (int i = 0; i < user.Loans.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {user.Loans[i].Title}, åter {user.Loans[i].ReturnDate}");
-            }
-            int input = Input.GetIndex(user.Loans.Count) - 1;
-            if (user.Loans[input] != null)
-            {
-                if (LoanedBooks.Contains(user.Loans[input]))
+                Console.WriteLine("Vilken bok vill du lämna tillbaka?");
+                for (int i = 0; i < user.Loans.Count; i++)
                 {
-                    LoanedBooks.Remove(user.Loans[input]);
+                    Console.WriteLine($"{i + 1}. {user.Loans[i].Title}, " +
+                        $"åter {user.Loans[i].ReturnDate}");
                 }
-                Console.WriteLine($"{user.Name} lämnar tillbaka en kopia av {user.Loans[input].Title}");
-                user.Loans.RemoveAt(input);
+                int input = Input.GetIndex(user.Loans.Count) - 1;
+                if (user.Loans[input] != null)
+                {
+                    if (LoanedBooks.Contains(user.Loans[input]))
+                    {
+                        LoanedBooks.Remove(user.Loans[input]);
+                    }
+                    Console.WriteLine($"{user.Name} " +
+                        $"lämnar tillbaka en kopia av {user.Loans[input].Title}");
+
+                    user.Loans.RemoveAt(input);
+                }
+                else
+                {
+                    Console.WriteLine($"Hittar ingen bok på plats {input + 1} i lånelistan.");
+                }
             }
             else
             {
-                Console.WriteLine($"Hittar ingen bok på plats {input + 1} i lånelistan.");
+                Console.WriteLine("Du har inga lånade böcker.");
             }
         }
     }

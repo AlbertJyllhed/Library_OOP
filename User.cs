@@ -23,16 +23,17 @@ namespace Library_OOP
 
         public void CheckBorrowedBooks()
         {
-            if (Loans.Count == 0)
+            if (Loans.Count != 0)
+            {
+                Console.WriteLine($"{Name}s lån:");
+                for (int i = 0; i < Loans.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {Loans[i].Title}, åter {Loans[i].ReturnDate}");
+                }
+            }
+            else
             {
                 Console.WriteLine("Du har inga lånade böcker.");
-                return;
-            }
-
-            Console.WriteLine($"{Name}s lån:");
-            for (int i = 0; i < Loans.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {Loans[i].Title}, åter {Loans[i].ReturnDate}");
             }
         }
     }
